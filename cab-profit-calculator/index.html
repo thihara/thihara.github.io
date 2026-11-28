@@ -86,6 +86,19 @@
   .row.total span:first-child { color: var(--fg); font-weight: 600; }
   .row.total .num { font-size: 1.6rem; font-weight: 600; }
   .pos { color: var(--good); } .neg { color: var(--bad); }
+  .row.hl { background: var(--accent-soft); margin-inline: -10px; padding-inline: 10px; border-radius: 6px; }
+  .row.hl span:first-child { color: var(--fg); font-weight: 600; }
+  .row.hl .num { font-weight: 600; }
+
+  .hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 560px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 10px; padding: 18px; display: grid; gap: 6px; min-width: 0; }
+  .tile.mine { border-top-color: var(--good); }
+  .tile.mine.loss { border-top-color: var(--bad); }
+  .tile .big { font-family: var(--font-data); font-size: 2.3rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; overflow-wrap: anywhere; }
+  .tile .sub { font-size: 0.85rem; color: var(--muted); font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+  td.sal, th.sal { background: var(--accent-soft); color: var(--fg); cursor: default; }
+  td.sal:hover { filter: none; }
 
   .ranges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   @media (max-width: 560px) { .ranges { grid-template-columns: minmax(0, 1fr); } }
@@ -196,21 +209,34 @@
     </form>
 
     <div class="wrap" style="gap:24px; min-width:0">
+      <section class="hero" aria-live="polite">
+        <div class="tile">
+          <div class="label" data-i18n="driverSalary">Driver's salary</div>
+          <div class="big" id="hDriver"></div>
+          <div class="sub" id="hDriverSub"></div>
+        </div>
+        <div class="tile mine" id="hMineTile">
+          <div class="label" data-i18n="myProfit">Car's profit</div>
+          <div class="big" id="hProfit"></div>
+          <div class="sub" id="hProfitSub"></div>
+        </div>
+      </section>
+
       <section class="panel">
         <div class="label" data-i18n="thisMonth">This month</div>
         <div class="breakdown">
           <div class="row"><span data-i18n="total">Monthly total</span><span class="num" id="oTotal"></span></div>
           <div class="row minus"><span data-i18n="kangaroo">Kangaroo</span><span class="num" id="oKangaroo"></span></div>
-          <div class="row minus"><span data-i18n="driver">Driver</span><span class="num" id="oDriver"></span></div>
+          <div class="row minus hl"><span data-i18n="driverSalary">Driver's salary</span><span class="num" id="oDriver"></span></div>
           <div class="row minus"><span data-i18n="fuelRow">Fuel</span><span class="num" id="oFuel"></span></div>
           <div class="row minus"><span data-i18n="insuranceRow">Insurance</span><span class="num" id="oInsurance"></span></div>
-          <div class="row total"><span data-i18n="profit">Profit</span><span class="num" id="oProfit"></span></div>
+          <div class="row total"><span data-i18n="myProfit">Car's profit</span><span class="num" id="oProfit"></span></div>
         </div>
       </section>
 
       <section class="panel">
         <div>
-          <h2 data-i18n="gridTitle">Profit by daily run and daily fuel</h2>
+          <h2 data-i18n="gridTitle">Car's profit by daily run and daily fuel</h2>
           <p class="hint" data-i18n="gridHint">Rows are daily run, columns are daily fuel. Everything else comes from the inputs. Click a cell to load it into the inputs.</p>
         </div>
         <form class="ranges" id="rangeForm" autocomplete="off">
@@ -250,9 +276,11 @@
       inputs: "Inputs", run: "Daily run", fuel: "Daily fuel", days: "Working days per month",
       kangarooCut: "Kangaroo cut", driverCut: "Driver cut", insurance: "Monthly insurance",
       carShare: "Car share (1 − cuts)", thisMonth: "This month", total: "Monthly total",
-      kangaroo: "Kangaroo", driver: "Driver", fuelRow: "Fuel", insuranceRow: "Insurance", profit: "Profit",
-      gridTitle: "Profit by daily run and daily fuel",
-      gridHint: "Rows are daily run, columns are daily fuel. Everything else comes from the inputs. Click a cell to load it into the inputs.",
+      kangaroo: "Kangaroo", fuelRow: "Fuel", insuranceRow: "Insurance",
+      driverSalary: "Driver's salary", myProfit: "Car's profit",
+      perDay: "per working day", ofTotal: "of monthly total", salaryCol: "Driver salary",
+      gridTitle: "Car's profit by daily run and daily fuel",
+      gridHint: "Rows are daily run, columns are daily fuel. The shaded column is the driver's monthly salary for that run. Everything else comes from the inputs. Click a cell to load it into the inputs.",
       runRange: "Daily run range", fuelRange: "Daily fuel range", from: "From", to: "To", step: "Step",
       corner: "Run ↓ / Fuel →",
       rangeErr: "Check the ranges: each needs From ≤ To and a step above zero.",
@@ -263,9 +291,11 @@
       inputs: "විස්තර", run: "දවසේ රන් එක", fuel: "දවසේ තෙල්", days: "මාසෙට වැඩ කරන දවස්",
       kangarooCut: "කැන්ගරූ කොටස", driverCut: "ඩ්‍රයිවර්ගේ කොටස", insurance: "මාසික ඉන්ෂුවරන්ස්",
       carShare: "කාර් එකට ඉතුරු කොටස (1 − කොටස්)", thisMonth: "මේ මාසෙට", total: "මාසෙම රන් එක",
-      kangaroo: "කැන්ගරූ", driver: "ඩ්‍රයිවර්", fuelRow: "තෙල්", insuranceRow: "ඉන්ෂුවරන්ස්", profit: "ලාභය",
-      gridTitle: "රන් එක සහ තෙල් අනුව ලාභය",
-      gridHint: "පේළිවල දවසේ රන් එක, තීරුවල දවසේ තෙල්. අනිත් අගයන් විස්තර වලින් ගන්නවා. කොටුවක් ක්ලික් කළාම ඒ අගයන් විස්තර වලට වැටෙනවා.",
+      kangaroo: "කැන්ගරූ", fuelRow: "තෙල්", insuranceRow: "ඉන්ෂුවරන්ස්",
+      driverSalary: "ඩ්‍රයිවර්ගේ පඩිය", myProfit: "කාර් එකේ ලාභය",
+      perDay: "වැඩ කරන දවසකට", ofTotal: "මාසෙම රන් එකෙන්", salaryCol: "ඩ්‍රයිවර් පඩිය",
+      gridTitle: "රන් එක සහ තෙල් අනුව කාර් එකේ ලාභය",
+      gridHint: "පේළිවල දවසේ රන් එක, තීරුවල දවසේ තෙල්. පාට කරපු තීරුවේ තියෙන්නේ ඒ රන් එකට ඩ්‍රයිවර්ගේ මාසික පඩිය. අනිත් අගයන් විස්තර වලින් ගන්නවා. කොටුවක් ක්ලික් කළාම ඒ අගයන් විස්තර වලට වැටෙනවා.",
       runRange: "රන් එකේ පරාසය", fuelRange: "තෙල් පරාසය", from: "සිට", to: "දක්වා", step: "පරතරය",
       corner: "රන් ↓ / තෙල් →",
       rangeErr: "පරාස හරිද බලන්න: “සිට” අගය “දක්වා” අගයට වඩා වැඩි වෙන්න බෑ, පරතරය බිංදුවට වඩා වැඩි වෙන්න ඕනේ.",
@@ -315,6 +345,15 @@
     $("oProfit").textContent = fmt(r.profit);
     $("oProfit").className = "num " + (r.profit >= 0 ? "pos" : "neg");
 
+    const days = inp.days || 1;
+    const pct = (v) => (r.total ? Math.round((v / r.total) * 100) : 0) + "%";
+    $("hDriver").textContent = fmt(r.driverAmt);
+    $("hDriverSub").textContent = `${fmt(r.driverAmt / days)} ${t("perDay")} · ${pct(r.driverAmt)} ${t("ofTotal")}`;
+    $("hProfit").textContent = fmt(r.profit);
+    $("hProfit").className = "big " + (r.profit >= 0 ? "pos" : "neg");
+    $("hProfitSub").textContent = `${fmt(r.profit / days)} ${t("perDay")} · ${pct(r.profit)} ${t("ofTotal")}`;
+    $("hMineTile").classList.toggle("loss", r.profit < 0);
+
     const share = 1 - inp.kangaroo - inp.driver;
     $("carShare").textContent = share.toFixed(2);
     $("carShareRow").classList.toggle("warn", share < 0);
@@ -339,11 +378,11 @@
     }
     err.hidden = true;
 
-    let html = `<thead><tr><th class="corner">${t("corner")}</th>`;
+    let html = `<thead><tr><th class="corner">${t("corner")}</th><th class="sal">${t("salaryCol")}</th>`;
     for (const f of fuels) html += `<th>${fmt(f)}</th>`;
     html += "</tr></thead><tbody>";
     for (const r of runs) {
-      html += `<tr><th>${fmt(r)}</th>`;
+      html += `<tr><th>${fmt(r)}</th><td class="sal">${fmt(calc({ ...inp, run: r }).driverAmt)}</td>`;
       for (const f of fuels) {
         const p = calc({ ...inp, run: r, fuel: f }).profit;
         const cur = r === inp.run && f === inp.fuel ? " current" : "";
@@ -386,7 +425,7 @@
   document.querySelectorAll("form").forEach((f) => f.addEventListener("submit", (e) => e.preventDefault()));
   $("grid").addEventListener("click", (e) => {
     const td = e.target.closest("td");
-    if (!td) return;
+    if (!td || td.classList.contains("sal")) return;
     $("run").value = td.dataset.run;
     $("fuel").value = td.dataset.fuel;
     update();
